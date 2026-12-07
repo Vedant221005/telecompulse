@@ -2,7 +2,7 @@
 
 **A portfolio-ready enterprise mobility prototype that models the mobile-device lifecycle, automates carrier invoice audits, and gives employees a self-service path for mobility requests—drawing inspiration from Sakon's IMS platform.**
 
-[Live Demo (Vercel)](https://your-telecompulse-demo.vercel.app) · [Postman Collection](./postman/TelecomPulse.postman_collection.json)
+[Live Demo (Vercel)](https://telecompulse.vercel.app/) · [Postman Collection](./postman/TelecomPulse.postman_collection.json)
 
 > TelecomPulse is an independent demo project and is not affiliated with or endorsed by Sakon.
 
@@ -156,11 +156,4 @@ Import [`postman/TelecomPulse.postman_collection.json`](./postman/TelecomPulse.p
    npm run dev
    ```
 
-## Vercel Deployment
 
-1. Import the repository into Vercel and configure `DATABASE_URL` and `DIRECT_URL` in the project’s Environment Variables for the intended Preview and Production environments.
-2. Assign `DATABASE_URL` to Neon’s pooled connection and `DIRECT_URL` to the direct connection. Do not put database credentials in client-side variables or source control.
-3. Run `npx prisma generate` and apply schema updates with `npx prisma db push` against the intended Neon database before relying on the deployment. Confirm the selected Neon branch and environment before changing its schema.
-4. Deploy using the standard Next.js build. The `postinstall` script generates Prisma Client during dependency installation.
-5. `/api/seed` is disabled when `NODE_ENV=production`; load production demo data through a controlled non-production process instead.
-6. This prototype does not implement authentication or tenant authorization. Add and enforce access controls for API routes and data before using it with real employees or production records.
