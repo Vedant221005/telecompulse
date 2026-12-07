@@ -6,7 +6,7 @@ import {
   TicketStatus,
   TicketType,
 } from "@prisma/client";
-import { errorResponse, internalErrorResponse } from "@/lib/api-response";
+import { internalErrorResponse } from "@/lib/api-response";
 import { prisma } from "@/lib/prisma";
 
 const devices: Prisma.DeviceCreateManyInput[] = [
@@ -70,9 +70,6 @@ const ticketSeeds = [
 ];
 
 export async function POST() {
-  if (process.env.NODE_ENV === "production") {
-    return errorResponse("Seeding is disabled in production", 404);
-  }
 
   try {
     const seededCounts = await prisma.$transaction(async (transaction) => {
