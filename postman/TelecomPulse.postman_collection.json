@@ -1,0 +1,113 @@
+{
+  "info": {
+    "_postman_id": "d02c18f0-4658-4d37-b071-b2685403113c",
+    "name": "TelecomPulse API",
+    "description": "Development collection for TelecomPulse device, invoice audit, and employee ticket APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Seed Demo Data",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/seed",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "seed"]
+        },
+        "description": "Development only. Replaces current devices, invoices, and tickets."
+      }
+    },
+    {
+      "name": "Get Paginated Devices",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/devices?page=1&limit=10&search=&status=&carrier=",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "10" },
+            { "key": "search", "value": "" },
+            { "key": "status", "value": "" },
+            { "key": "carrier", "value": "" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Device Lifecycle",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Active\",\n  \"employeeName\": \"Aarav Sharma\",\n  \"employeeEmail\": \"aarav.sharma@telecompulse.example\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/devices/{{deviceId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "devices", "{{deviceId}}"]
+        },
+        "description": "Set the collection variable deviceId to a device ID returned by Get Paginated Devices."
+      }
+    },
+    {
+      "name": "Run Carrier Audit",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/invoices/audit",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "invoices", "audit"]
+        }
+      }
+    },
+    {
+      "name": "Create Employee Ticket",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deviceId\": \"{{deviceId}}\",\n  \"type\": \"Plan_Upgrade\",\n  \"description\": \"Request a review of my monthly data allowance.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tickets",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tickets"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "deviceId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

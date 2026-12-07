@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Carrier {
+  Jio_Business
+  Airtel_Corporate
+  Vi_Enterprise
+}
+
+enum DeviceStatus {
+  Active
+  In_Repair
+  Unassigned
+  Terminated
+}
+
+enum AuditStatus {
+  Normal
+  Overage_Alert
+  Ghost_Line_Alert
+}
+
+enum TicketType {
+  Plan_Upgrade
+  International_Roaming
+  Device_Repair
+  Billing_Dispute
+}
+
+enum TicketStatus {
+  Open
+  Approved
+  Resolved
+}
+
+model Device {
+  id                 String       @id @default(cuid())
+  imei               String       @unique
+  deviceModel        String
+  employeeName       String?
+  employeeEmail      String?
+  department         String
+  carrier            Carrier
+  phoneNumber        String       @unique
+  monthlyPlanLimitINR Int
+  monthlyDataCapGB   Int
+  status             DeviceStatus @default(Active)
+  invoices           Invoice[]
+  tickets            Ticket[]
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+}
+
+model Invoice {
+  id                  String      @id @default(cuid())
+  billingMonth        String
+  deviceId            String
+  device              Device      @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  phoneNumber         String
+  carrier             Carrier
+  billedAmountINR     Int
+  dataUsedGB          Float
+  roamingChargesINR   Int         @default(0)
+  auditStatus         AuditStatus @default(Normal)
+  auditNotes          String      @default("Pending audit")
+  potentialSavingsINR Int         @default(0)
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+}
+
+model Ticket {
+  id           String       @id @default(cuid())
+  ticketCode   String       @unique
+  deviceId     String
+  device       Device       @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  employeeName String
+  type         TicketType
+  description  String
+  status       TicketStatus @default(Open)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
