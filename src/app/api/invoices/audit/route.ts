@@ -63,10 +63,7 @@ export async function POST() {
       });
     });
 
-    await prisma.$transaction(updateOperations, {
-      maxWait: 10000,
-      timeout: 15000,
-    });
+    await prisma.$transaction(updateOperations);
 
     const summary = {
       totalInvoices: invoices.length,
